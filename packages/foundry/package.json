@@ -1,0 +1,34 @@
+{
+  "name": "@se-2/foundry",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "account": "make account",
+    "account:generate": "node scripts-js/generateKeystore.js",
+    "account:import": "node scripts-js/importAccount.js",
+    "account:reveal-pk": "node scripts-js/revealPK.js",
+    "chain": "anvil --code-size-limit 50000",
+    "clean": "forge clean",
+    "compile": "make compile",
+    "deploy": "node scripts-js/parseArgs.js",
+    "flatten": "make flatten",
+    "fork": "anvil --fork-url ${1:-mainnet} --chain-id 31337 --code-size-limit 50000",
+    "format": "make format",
+    "postinstall": "shx cp -n .env.example .env",
+    "lint": "make lint",
+    "test": "forge test",
+    "verify": "node scripts-js/verify.js"
+  },
+  "dependencies": {
+    "@zk-kit/lean-imt.sol": "^2.0.1",
+    "dotenv": "~18.0.5",
+    "poseidon-solidity": "^0.0.5",
+    "prettier": "~3.9.9",
+    "qrcode": "~1.5.4",
+    "toml": "~5.0.0",
+    "viem": "~2.57.3"
+  },
+  "devDependencies": {
+    "shx": "^0.4.0"
+  }
+}
