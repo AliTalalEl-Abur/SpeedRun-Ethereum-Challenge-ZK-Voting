@@ -2,6 +2,7 @@
 pragma solidity ^0.8.19;
 
 import "../contracts/Voting.sol";
+import { HonkVerifier } from "../contracts/Verifier.sol";
 import "./DeployHelpers.s.sol";
 
 /**
@@ -12,15 +13,15 @@ import "./DeployHelpers.s.sol";
  */
 contract DeployVoting is ScaffoldETHDeploy {
     function run() external ScaffoldEthDeployerRunner {
-        address ownerAddress = address(0x1);
+        address ownerAddress = 0xbfcC4E201E7Ee03f461F77025c71C3CF73A5c4D5;
 
         /// Checkpoint 6 //////
-        address verifierAddress = address(0x2); // placeholder
-        // HonkVerifier verifier = new HonkVerifier();
-        // address verifierAddress = address(verifier);
-        // console.logString(
-        //     string.concat("HonkVerifier deployed at: ", vm.toString(verifierAddress))
-        // );
+        // address verifierAddress = address(0x2); // placeholder
+        HonkVerifier verifier = new HonkVerifier();
+        address verifierAddress = address(verifier);
+        console.logString(
+            string.concat("HonkVerifier deployed at: ", vm.toString(verifierAddress))
+        );
 
         /// Checkpoint 2 //////
         // NOTE: In Foundry, library linking is handled automatically.
